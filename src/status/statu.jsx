@@ -1,22 +1,9 @@
 import { Button, ButtonGroup, Box } from "@mui/material";
 import { AppContext } from "../context/myContext.jsx";
-import { useState, useContext, useEffect } from "react";
+import { useContext } from "react";
 
-export default function Status({ onRequestDelete }) {
-  const [choice, setChoice] = useState("All");
-  const { arrayTasks, setMyFilteredArray } = useContext(AppContext);
-
-  useEffect(() => {
-    if (choice === "Done") {
-      setMyFilteredArray(arrayTasks.filter((t) => t.completed === true));
-      return;
-    }
-    if (choice === "Not done") {
-      setMyFilteredArray(arrayTasks.filter((t) => t.completed === false));
-      return;
-    }
-    setMyFilteredArray(arrayTasks);
-  }, [choice, arrayTasks, setMyFilteredArray]);
+export default function Status() {
+  const { filterChoice, setFilterChoice } = useContext(AppContext);
 
   return (
     <Box sx={{ display: "flex", justifyContent: "center" }}>
@@ -43,38 +30,42 @@ export default function Status({ onRequestDelete }) {
         }}
       >
         <Button
-          onClick={() => setChoice("All")}
+          onClick={() => setFilterChoice("All")}
           sx={{
-            backgroundColor: choice === "All" ? "primary.main" : "grey.300",
-            color: choice === "All" ? "white" : "text.secondary",
+            backgroundColor:
+              filterChoice === "All" ? "primary.main" : "grey.300",
+            color: filterChoice === "All" ? "white" : "text.secondary",
             "&:hover": {
-              backgroundColor: choice === "All" ? "primary.dark" : "grey.400",
+              backgroundColor:
+                filterChoice === "All" ? "primary.dark" : "grey.400",
             },
           }}
         >
           All
         </Button>
         <Button
-          onClick={() => setChoice("Done")}
+          onClick={() => setFilterChoice("Done")}
           sx={{
-            backgroundColor: choice === "Done" ? "primary.main" : "grey.300",
-            color: choice === "Done" ? "white" : "text.secondary",
+            backgroundColor:
+              filterChoice === "Done" ? "primary.main" : "grey.300",
+            color: filterChoice === "Done" ? "white" : "text.secondary",
             "&:hover": {
-              backgroundColor: choice === "Done" ? "primary.dark" : "grey.400",
+              backgroundColor:
+                filterChoice === "Done" ? "primary.dark" : "grey.400",
             },
           }}
         >
           Done
         </Button>
         <Button
-          onClick={() => setChoice("Not done")}
+          onClick={() => setFilterChoice("Not done")}
           sx={{
             backgroundColor:
-              choice === "Not done" ? "primary.main" : "grey.300",
-            color: choice === "Not done" ? "white" : "text.secondary",
+              filterChoice === "Not done" ? "primary.main" : "grey.300",
+            color: filterChoice === "Not done" ? "white" : "text.secondary",
             "&:hover": {
               backgroundColor:
-                choice === "Not done" ? "primary.dark" : "grey.400",
+                filterChoice === "Not done" ? "primary.dark" : "grey.400",
             },
           }}
         >

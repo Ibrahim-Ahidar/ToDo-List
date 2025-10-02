@@ -14,16 +14,11 @@ export default function Task({
   completed,
   onRequestDelete,
 }) {
-  const {
-    setArrayTasks,
-    setEditOpen,
-    setEditIndex,
-    setEditValue,
-    setDeleteOpen,
-  } = useContext(AppContext);
+  const { setArrayTasks, setEditOpen, setEditId, setEditValue, setDeleteOpen } =
+    useContext(AppContext);
 
   function handleStartEdit(index, currentText) {
-    setEditIndex(index);
+    setEditId(index);
     setEditValue(currentText);
     setEditOpen(true);
   }

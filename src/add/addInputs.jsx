@@ -5,7 +5,8 @@ import { AppContext } from "../context/myContext.jsx";
 import { v4 as uuid } from "uuid";
 
 export default function Add() {
-  const { arrayTasks, setArrayTasks, val, setVal } = useContext(AppContext);
+  const { setArrayTasks, val, setVal, setEvent, handleClick } =
+    useContext(AppContext);
 
   function propsTaskAdd(newTask) {
     if (!newTask?.trim()) return;
@@ -19,6 +20,8 @@ export default function Add() {
     if (val.trim()) {
       propsTaskAdd(val);
       setVal("");
+      setEvent("added ");
+      handleClick();
     }
   };
 
@@ -54,7 +57,9 @@ export default function Add() {
       />
       <Button
         variant="contained"
-        onClick={handleAddTask}
+        onClick={() => {
+          handleAddTask();
+        }}
         startIcon={<AddIcon />}
         sx={{
           minWidth: 120,
